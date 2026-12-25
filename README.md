@@ -14,7 +14,22 @@
 4. **تحليل شامل (Cross-Paper Insights)**: الموضوعات الفرعية قليلة الدراسة، تحليل التوقيت الزمني، وأسئلة بحثية مقترحة.
 5. **تصدير النتائج** كـ **Markdown Report** أو **CSV** أو **JSON**.
 
-## التشغيل (Web Dashboard)
+## النشر على Streamlit Community Cloud
+
+1. افتح [share.streamlit.io](https://share.streamlit.io) وسجّل دخول بـ GitHub.
+2. اضغط **New app** واختار:
+   - **Repository:** `ahmedmm3464/research-crawler`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+3. اضغط **Deploy** — هيقرأ `requirements.txt` و `.streamlit/config.toml` ويشتغل فوراً.
+
+للتشغيل المحلي بـ Streamlit:
+```powershell
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+## التشغيل (Web Dashboard بدون Streamlit)
 
 ```powershell
 cd C:\Users\ASUS\.gemini\antigravity\scratch\research-crawler

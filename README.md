@@ -5,7 +5,7 @@
    - **OpenAlex**
    - **arXiv**
    - **Europe PMC**
-2. **استكشاف عام (General Open Research & Open Gaps)** مركّز على **Computer Vision (CV)** و **Fractional Calculus** وتقاطعهما (`cv`, `fractional`, `cv_fractional`, `cv_medical`, `fractional_ml`).
+2. **استكشاف عام (General Open Research & Open Gaps)** مركّز على **Computer Vision (CV)** و **Fractional Calculus في الـ Deep Learning و Machine Learning و Optimization** (`cv`, `fractional_opt`, `fractional_dl`, `fractional_ml`, `cv_fractional`).
 3. **بحث حسب التوبيك (Topic-Based Search)** مع استخراج تلقائي للـ **Research Gaps** وتصنيفها إلى:
    - `Open Challenge` (تحدي مفتوح / غير مستكشف)
    - `Data / Empirical Gap` (فجوة بيانات / تحقق عملي)

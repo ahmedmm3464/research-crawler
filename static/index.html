@@ -38,12 +38,12 @@
 
       <div id="discoverControls" class="controls-body">
         <div class="chips-row" id="domainChips">
-          <button class="chip active" data-domain="all">الكل (CV + Fractional)</button>
+          <button class="chip active" data-domain="all">الكل (CV + Fractional DL/ML/Opt)</button>
           <button class="chip" data-domain="cv">Computer Vision (CV)</button>
-          <button class="chip" data-domain="fractional">Fractional Calculus</button>
-          <button class="chip" data-domain="cv_fractional">CV + Fractional (التقاطع)</button>
-          <button class="chip" data-domain="cv_medical">Medical CV &amp; Imaging</button>
-          <button class="chip" data-domain="fractional_ml">Fractional ML &amp; Control</button>
+          <button class="chip" data-domain="fractional_opt">Fractional Optimization</button>
+          <button class="chip" data-domain="fractional_dl">Fractional Deep Learning</button>
+          <button class="chip" data-domain="fractional_ml">Fractional ML</button>
+          <button class="chip" data-domain="cv_fractional">CV + Fractional DL</button>
         </div>
         <div class="filter-bar">
           <label>من سنة:
@@ -69,19 +69,19 @@
             id="searchInput"
             type="text"
             dir="ltr"
-            placeholder="Search CV / Fractional topic (e.g. vision transformer, fractional calculus image denoising)..."
+            placeholder="Search CV / Fractional DL, ML, Optimization (e.g. fractional gradient descent Adam)..."
             autocomplete="off"
           />
           <button type="submit" id="runSearchBtn" class="btn btn-primary">ابحث واستخرج الجابس</button>
         </form>
         <div class="chips-row presets">
           <span class="chip-label">اقتراحات:</span>
-          <button type="button" class="chip preset-chip" data-q="computer vision transformer segmentation">Vision Transformers</button>
-          <button type="button" class="chip preset-chip" data-q="object detection real-time open challenge">Object Detection</button>
-          <button type="button" class="chip preset-chip" data-q="fractional calculus differential equations">Fractional Calculus</button>
-          <button type="button" class="chip preset-chip" data-q="fractional derivative image processing edge detection">Fractional Image Processing</button>
-          <button type="button" class="chip preset-chip" data-q="fractional-order neural network optimization">Fractional Neural Nets</button>
-          <button type="button" class="chip preset-chip" data-q="medical image segmentation deep learning">Medical CV</button>
+          <button type="button" class="chip preset-chip" data-q="fractional gradient descent deep learning optimization">Fractional Gradient Descent</button>
+          <button type="button" class="chip preset-chip" data-q="fractional-order neural network backpropagation">Fractional Neural Nets</button>
+          <button type="button" class="chip preset-chip" data-q="fractional-order Adam SGD optimizer convergence">Fractional Optimizers</button>
+          <button type="button" class="chip preset-chip" data-q="fractional calculus machine learning">Fractional ML</button>
+          <button type="button" class="chip preset-chip" data-q="fractional CNN image classification segmentation">Fractional CV/CNN</button>
+          <button type="button" class="chip preset-chip" data-q="computer vision transformer segmentation open challenge">Vision Transformers</button>
         </div>
         <div class="filter-bar">
           <div class="sources-checks">

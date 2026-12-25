@@ -77,12 +77,12 @@ st.markdown(
 )
 
 PRESET_TOPICS = [
-    "computer vision transformer segmentation",
-    "object detection real-time open challenge",
-    "fractional calculus differential equations",
-    "fractional derivative image processing edge detection",
-    "fractional-order neural network optimization",
-    "medical image segmentation deep learning",
+    "fractional gradient descent deep learning optimization",
+    "fractional-order neural network backpropagation",
+    "fractional calculus machine learning convergence",
+    "fractional-order Adam SGD optimizer",
+    "fractional CNN image classification segmentation",
+    "computer vision transformer segmentation open challenge",
 ]
 
 
@@ -137,7 +137,7 @@ def main() -> None:
         <div class="rtl-block">
           <h1 style="margin-bottom:4px;">◎ كراولر الأبحاث والفجوات البحثية</h1>
           <p style="opacity:0.78;margin-top:0;">
-            Open-Access Research &amp; Gap Crawler — <b>Computer Vision (CV) &amp; Fractional Calculus</b>
+            Open-Access Research &amp; Gap Crawler — <b>CV &amp; Fractional DL / ML / Optimization</b>
             &nbsp;|&nbsp; OpenAlex • arXiv • Europe PMC
           </p>
         </div>

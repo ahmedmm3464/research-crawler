@@ -30,34 +30,34 @@ CACHE_TTL_SECONDS = 300  # 5 minutes
 
 GENERAL_DOMAINS: Dict[str, Dict[str, str]] = {
     "all": {
-        "label_ar": "الكل (CV + Fractional)",
-        "label_en": "Computer Vision & Fractional Calculus",
-        "query": "computer vision fractional calculus fractional-order open challenge",
+        "label_ar": "الكل (CV + Fractional DL/ML/Opt)",
+        "label_en": "CV & Fractional DL/ML/Optimization",
+        "query": "computer vision fractional-order deep learning optimization machine learning",
     },
     "cv": {
         "label_ar": "Computer Vision (CV)",
         "label_en": "Computer Vision",
         "query": "computer vision object detection segmentation vision transformer",
     },
-    "fractional": {
-        "label_ar": "Fractional Calculus",
-        "label_en": "Fractional Calculus",
-        "query": "fractional calculus fractional differential equations fractional-order systems",
+    "fractional_opt": {
+        "label_ar": "Fractional Optimization",
+        "label_en": "Fractional-Order Optimization",
+        "query": "fractional gradient descent fractional-order optimization Adam SGD convergence",
     },
-    "cv_fractional": {
-        "label_ar": "CV + Fractional (التقاطع)",
-        "label_en": "Fractional Calculus in Computer Vision",
-        "query": "fractional calculus image processing computer vision edge detection denoising",
-    },
-    "cv_medical": {
-        "label_ar": "Medical CV & Imaging",
-        "label_en": "Medical Computer Vision",
-        "query": "medical image segmentation computer vision deep learning",
+    "fractional_dl": {
+        "label_ar": "Fractional Deep Learning",
+        "label_en": "Fractional Deep Learning",
+        "query": "fractional-order neural network fractional backpropagation deep learning",
     },
     "fractional_ml": {
-        "label_ar": "Fractional ML & Control",
-        "label_en": "Fractional Neural Networks & Control",
-        "query": "fractional-order neural network fractional gradient descent control",
+        "label_ar": "Fractional Machine Learning",
+        "label_en": "Fractional Machine Learning",
+        "query": "fractional calculus machine learning kernel SVM reinforcement learning",
+    },
+    "cv_fractional": {
+        "label_ar": "CV + Fractional DL",
+        "label_en": "Fractional Deep Learning in Computer Vision",
+        "query": "fractional-order CNN fractional derivative deep learning image segmentation classification",
     },
 }
 
@@ -526,11 +526,11 @@ def discover_general(
     meta = GENERAL_DOMAINS[domain_key]
 
     if domain_key == "all":
-        # Fetch a balanced sample focused on Computer Vision and Fractional Calculus
+        # Fetch a balanced sample focused on CV and Fractional DL / ML / Optimization
         sub_queries = [
             "computer vision deep learning open challenge future work",
-            "fractional calculus fractional-order limitation future research",
-            "fractional derivative image processing computer vision",
+            "fractional gradient descent fractional-order optimization neural network",
+            "fractional-order deep learning machine learning limitation future research",
         ]
         combined: List[Dict[str, Any]] = []
         errors: List[str] = []

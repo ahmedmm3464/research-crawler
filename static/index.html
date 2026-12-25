@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Research & Gap Crawler | كراولر الأبحاث والفجوات</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">◎</div>
+        <div>
+          <h1>كراولر الأبحاث والفجوات</h1>
+          <p class="subtitle">Open-Access Research &amp; Gap Crawler — OpenAlex • arXiv • Europe PMC</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn btn-ghost" title="تبديل المظهر">🌙 المظهر</button>
+        <div class="export-group">
+          <button id="exportMd" class="btn btn-ghost" disabled>تقرير Markdown</button>
+          <button id="exportCsvGaps" class="btn btn-ghost" disabled>CSV الفجوات</button>
+          <button id="exportJson" class="btn btn-ghost" disabled>JSON</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="control-panel card">
+      <div class="mode-switch" role="tablist">
+        <button id="modeDiscover" class="mode-btn active" role="tab" aria-selected="true">
+          استكشاف عام (أبحاث وجابس مفتوحة)
+        </button>
+        <button id="modeSearch" class="mode-btn" role="tab" aria-selected="false">
+          بحث حسب التوبيك (Topic Gaps)
+        </button>
+      </div>
+
+      <div id="discoverControls" class="controls-body">
+        <div class="chips-row" id="domainChips">
+          <button class="chip active" data-domain="all">الكل (CV + Fractional)</button>
+          <button class="chip" data-domain="cv">Computer Vision (CV)</button>
+          <button class="chip" data-domain="fractional">Fractional Calculus</button>
+          <button class="chip" data-domain="cv_fractional">CV + Fractional (التقاطع)</button>
+          <button class="chip" data-domain="cv_medical">Medical CV &amp; Imaging</button>
+          <button class="chip" data-domain="fractional_ml">Fractional ML &amp; Control</button>
+        </div>
+        <div class="filter-bar">
+          <label>من سنة:
+            <input id="discoverYear" type="number" min="2000" max="2027" value="2023" />
+          </label>
+          <label>عدد الأبحاث لكل مصدر:
+            <input id="discoverLimit" type="number" min="4" max="25" value="10" />
+          </label>
+          <label>الترتيب:
+            <select id="discoverSort">
+              <option value="recent">الأحدث أولاً</option>
+              <option value="cited">الأكثر استشهاداً</option>
+              <option value="relevance">الأكثر صلة</option>
+            </select>
+          </label>
+          <button id="runDiscoverBtn" class="btn btn-primary">استكشف الأبحاث والجابس</button>
+        </div>
+      </div>
+
+      <div id="searchControls" class="controls-body hidden">
+        <form id="searchForm" class="search-row">
+          <input
+            id="searchInput"
+            type="text"
+            dir="ltr"
+            placeholder="Search CV / Fractional topic (e.g. vision transformer, fractional calculus image denoising)..."
+            autocomplete="off"
+          />
+          <button type="submit" id="runSearchBtn" class="btn btn-primary">ابحث واستخرج الجابس</button>
+        </form>
+        <div class="chips-row presets">
+          <span class="chip-label">اقتراحات:</span>
+          <button type="button" class="chip preset-chip" data-q="computer vision transformer segmentation">Vision Transformers</button>
+          <button type="button" class="chip preset-chip" data-q="object detection real-time open challenge">Object Detection</button>
+          <button type="button" class="chip preset-chip" data-q="fractional calculus differential equations">Fractional Calculus</button>
+          <button type="button" class="chip preset-chip" data-q="fractional derivative image processing edge detection">Fractional Image Processing</button>
+          <button type="button" class="chip preset-chip" data-q="fractional-order neural network optimization">Fractional Neural Nets</button>
+          <button type="button" class="chip preset-chip" data-q="medical image segmentation deep learning">Medical CV</button>
+        </div>
+        <div class="filter-bar">
+          <div class="sources-checks">
+            <span>المصادر:</span>
+            <label><input type="checkbox" name="source" value="openalex" checked /> OpenAlex</label>
+            <label><input type="checkbox" name="source" value="arxiv" checked /> arXiv</label>
+            <label><input type="checkbox" name="source" value="europepmc" checked /> Europe PMC</label>
+          </div>
+          <label>من سنة:
+            <input id="searchYearFrom" type="number" min="1990" max="2027" placeholder="2021" />
+          </label>
+          <label>إلى سنة:
+            <input id="searchYearTo" type="number" min="1990" max="2027" placeholder="2026" />
+          </label>
+          <label>لكل مصدر:
+            <input id="searchLimit" type="number" min="3" max="30" value="12" />
+          </label>
+          <label>الترتيب:
+            <select id="searchSort">
+              <option value="relevance">الأكثر صلة</option>
+              <option value="recent">الأحدث أولاً</option>
+              <option value="cited">الأكثر استشهاداً</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div id="statusBanner" class="status-banner hidden"></div>
+
+    <section id="statsGrid" class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">أبحاث مفتوحة</span>
+        <strong id="statPapers">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">فجوات بحثية مستخرجة</span>
+        <strong id="statGaps">0</strong>
+      </div>
+      <div class="stat-card accent">
+        <span class="stat-label">تحديات مفتوحة</span>
+        <strong id="statOpen">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">أبحاث بـ PDF مباشر</span>
+        <strong id="statPdf">0</strong>
+      </div>
+    </section>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="gaps">الفجوات البحثية (<span id="tabGapCount">0</span>)</button>
+      <button class="tab-btn" data-tab="papers">الأبحاث المفتوحة (<span id="tabPaperCount">0</span>)</button>
+      <button class="tab-btn" data-tab="insights">تحليل الفجوات العام (Insights)</button>
+    </div>
+
+    <main id="resultsArea">
+      <div id="tab-gaps" class="tab-panel active">
+        <div class="panel-toolbar">
+          <div class="chips-row" id="gapCategoryFilter">
+            <button class="chip active" data-cat="all">الكل</button>
+            <button class="chip" data-cat="open_challenge">تحدي مفتوح</button>
+            <button class="chip" data-cat="data_gap">فجوة بيانات</button>
+            <button class="chip" data-cat="limitation">قيود منهجية</button>
+            <button class="chip" data-cat="future_work">اتجاه مستقبلي</button>
+          </div>
+          <input id="gapLocalFilter" type="text" placeholder="تصفية سريعة داخل الفجوات..." />
+        </div>
+        <div id="gapsList" class="list-stack"></div>
+      </div>
+
+      <div id="tab-papers" class="tab-panel hidden">
+        <div class="panel-toolbar">
+          <div class="chips-row" id="paperSourceFilter">
+            <button class="chip active" data-src="all">كل المصادر</button>
+            <button class="chip" data-src="OpenAlex">OpenAlex</button>
+            <button class="chip" data-src="arXiv">arXiv</button>
+            <button class="chip" data-src="Europe PMC">Europe PMC</button>
+          </div>
+          <label class="inline-check">
+            <input type="checkbox" id="onlyWithGaps" />
+            الأبحاث التي فيها فجوات فقط
+          </label>
+        </div>
+        <div id="papersList" class="list-stack"></div>
+      </div>
+
+      <div id="tab-insights" class="tab-panel hidden">
+        <div class="insights-grid">
+          <div class="card insight-card full-width">
+            <h3>تحليل التوقيت والاتجاه العام</h3>
+            <p id="temporalInsight" dir="ltr" class="muted-text">اضغط استكشاف أو ابحث عن توبيك لعرض التحليل.</p>
+          </div>
+
+          <div class="card insight-card">
+            <h3>أسئلة بحثية مقترحة (Gap-Driven Ideas)</h3>
+            <div id="suggestedQuestions" class="list-stack compact"></div>
+          </div>
+
+          <div class="card insight-card">
+            <h3>موضوعات فرعية قليلة الدراسة (Under-Explored)</h3>
+            <div id="underExploredTags" class="tags-wrap" dir="ltr"></div>
+          </div>
+
+          <div class="card insight-card">
+            <h3>توزيع الفجوات حسب النوع</h3>
+            <div id="categoryBars" class="bars-list"></div>
+          </div>
+
+          <div class="card insight-card">
+            <h3>توزيع الأبحاث حسب سنة النشر</h3>
+            <div id="yearBars" class="bars-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p>جاري البحث في OpenAlex و arXiv و Europe PMC واستخراج الفجوات البحثية...</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

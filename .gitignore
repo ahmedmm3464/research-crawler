@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.vscode/
+.idea/
+*.log
+research_report.*
+research_gaps.*
+research_papers.*
